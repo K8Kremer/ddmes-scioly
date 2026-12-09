@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Practice Hub · Science Olympiad, Dillard Drive Magnet Elementary</title>
+<meta name="description" content="Click-through practice lessons for Science Olympiad events, for students to use over holiday break.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,0..100,0..1,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .codebox{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:1.25rem 0 .75rem;}
+  .codebox input{font:inherit;font-size:1.5rem;font-weight:700;letter-spacing:.3em;width:7.5ch;padding:.55rem .7rem;border:2px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink);text-align:center;}
+  .codebox input:focus{outline:none;border-color:var(--iris);}
+  .codebox button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:.8rem 1.3rem;background:var(--ink);color:#fff;cursor:pointer;}
+  .codebox button.quiet{background:transparent;color:var(--ink);border:2px solid var(--rule);}
+  .codestate{margin:0;font-size:.9375rem;color:rgba(13,43,51,.75);}
+  .codestate strong{color:var(--ink);letter-spacing:.15em;}
+  .codestate.bad{color:#C92A2A;}
+  .hub-events{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));margin-top:1.25rem;}
+  .hub-event{display:flex;flex-direction:column;gap:.5rem;padding:1.25rem 1.35rem;border-radius:14px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,black);transition:transform .15s ease;}
+  .hub-event:hover{transform:translateY(-2px);}
+  .hub-event .e{font-size:2.6rem;line-height:1;}
+  .hub-event b{font-family:"Fraunces",Georgia,serif;font-size:1.6rem;font-weight:600;line-height:1.1;}
+  .hub-event span{opacity:.92;}
+  .hub-event .prog{margin-top:.5rem;font-weight:600;background:rgba(255,255,255,.2);border-radius:99px;padding:.2rem .75rem;align-self:flex-start;font-size:.9375rem;}
+  .hub-soon{margin-top:1.25rem;color:rgba(13,43,51,.7);}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="shell">
+    <a class="brand" href="../index.html">
+      <svg viewBox="-18 -10 34 20" aria-hidden="true" focusable="false">
+        <g class="dfly-wings">
+          <ellipse class="dfly-wing" cx="4"  cy="-6.5" rx="9" ry="2.6" transform="rotate(-14 4 -6.5)"/>
+          <ellipse class="dfly-wing" cx="4"  cy="6.5"  rx="9" ry="2.6" transform="rotate(14 4 6.5)"/>
+          <ellipse class="dfly-wing" cx="-3" cy="-5.8" rx="8" ry="2.3" transform="rotate(-7 -3 -5.8)"/>
+          <ellipse class="dfly-wing" cx="-3" cy="5.8"  rx="8" ry="2.3" transform="rotate(7 -3 5.8)"/>
+        </g>
+        <path class="dfly-body" d="M2,-1.5 L-13,-0.6 L-14.6,0 L-13,0.6 L2,1.5 Z"/>
+        <ellipse class="dfly-body" cx="4.5" cy="0" rx="4.2" ry="2.7"/>
+        <circle class="dfly-body" cx="9.6" cy="0" r="2.6"/>
+        <circle class="dfly-eye" cx="11.2" cy="-1.5" r="1.3"/>
+        <circle class="dfly-eye" cx="11.2" cy="1.5"  r="1.3"/>
+      </svg>
+      Dillard&nbsp;Drive<br>Science&nbsp;Olympiad
+    </a>
+    <ul class="nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../calendar.html">Calendar</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../assignments.html">Team Assignments</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="shell">
+    <p class="label">Holiday break</p>
+    <h1>Practice Hub</h1>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="shell split">
+      <p class="label">Start here</p>
+      <div class="prose">
+        <h2>Your practice code</h2>
+        <p>Coach Kate emailed each family a 4-digit practice code. Type it in once on this device, and your quiz scores go to Coach Kate so she can see how practice is going.</p>
+        <form class="codebox" id="codeform" autocomplete="off" novalidate>
+          <label for="code" class="visually-hidden">Practice code</label>
+          <input id="code" name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000" aria-describedby="codestate">
+          <button type="submit">Save code</button>
+          <button type="button" class="quiet" id="clearcode" hidden>Remove</button>
+        </form>
+        <p class="codestate" id="codestate" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell split">
+      <p class="label">Events</p>
+      <div>
+        <h2>Pick your event</h2>
+        <p class="group-lede">Each event has short lessons. Every lesson ends with a quiz. Earn up to 3 stars per lesson, and play again anytime to beat your score.</p>
+        <div class="hub-events" id="events"></div>
+        <p class="hub-soon">More events are coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell split">
+      <p class="label">For parents</p>
+      <div class="prose">
+        <h2>What gets saved</h2>
+        <p>Progress is saved in this browser, so lessons work offline. When a practice code is entered, each finished quiz also sends the code, the lesson and the score to Coach Kate's private Google Sheet. No names or email addresses are collected.</p>
+        <p>The lessons follow your student's lesson guide on the <a href="../resources.html">Resources</a> page. Questions? Email <a href="mailto:katrinakremer@gmail.com">katrinakremer@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <p>Science Olympiad at Dillard Drive Magnet Elementary <a href="mailto:katrinakremer@gmail.com">Get in touch</a>.</p>
+    <p>A parent-run team. This page is maintained by Kate Kremer, not by the school.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="practice.js"></script>
+<script src="events/storm-chasers.js"></script>
+<script>
+(function () {
+  var P = window.Practice;
+  var form = document.getElementById("codeform"), input = document.getElementById("code");
+  var stateEl = document.getElementById("codestate"), clearBtn = document.getElementById("clearcode");
+
+  function showCode(msg, bad) {
+    var c = P.code();
+    input.value = c;
+    clearBtn.hidden = !c;
+    stateEl.className = "codestate" + (bad ? " bad" : "");
+    if (msg) { stateEl.textContent = msg; return; }
+    stateEl.innerHTML = c
+      ? "Saved. Scores from this device go to Coach Kate under code <strong>" + c + "</strong>."
+      : "No code yet? You can still practice. Your stars save on this device only.";
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!/^\d{4}$/.test(v)) { showCode("A practice code is exactly 4 numbers, like 0427.", true); return; }
+    P.setCode(v); showCode();
+  });
+  clearBtn.addEventListener("click", function () { P.setCode(""); showCode(); });
+  showCode();
+
+  var box = document.getElementById("events");
+  P.order.forEach(function (id) {
+    var ev = P.events[id], done = P.doneCount(id), n = ev.lessons.length;
+    var a = document.createElement("a");
+    a.className = "hub-event";
+    a.href = "play.html?e=" + encodeURIComponent(id);
+    a.style.setProperty("--c", ev.color);
+    a.innerHTML = '<span class="e" aria-hidden="true"></span><b></b><span></span><span class="prog"></span>';
+    a.children[0].textContent = ev.icon;
+    a.children[1].textContent = ev.name;
+    a.children[2].textContent = ev.blurb;
+    a.children[3].textContent = done === n ? "All " + n + " lessons done!" : done + " of " + n + " lessons done";
+    box.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
