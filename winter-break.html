@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Science Bingo · Science Olympiad, Dillard Drive Magnet Elementary</title>
+<meta name="description" content="Winter break science games and activities for Dillard Drive Science Olympiad families, with a bingo card to bring back in January.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,0..100,0..1,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tag-family{--tag:#C2410C;}
+  .split > div{min-width:0;}
+  /* bingo card */
+  .card{max-width:40rem;margin-top:1.25rem;}
+  .card-head{display:none;}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;}
+  .sq{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;aspect-ratio:1;min-width:0;padding:.4rem;
+      border:2px solid var(--tag);border-top-width:6px;border-radius:10px;background:#fff;color:var(--ink);font:inherit;text-align:center;cursor:pointer;}
+  .sq .i{font-size:clamp(1.3rem,4.5vw,2rem);line-height:1;}
+  .sq .t{font-weight:700;font-size:clamp(.7rem,2.2vw,.95rem);line-height:1.15;}
+  .sq .e{font-size:clamp(.6rem,1.8vw,.75rem);line-height:1.1;color:rgba(13,43,51,.7);}
+  .sq.done{background:var(--tag);color:#fff;}
+  .sq.done .e{color:rgba(255,255,255,.9);}
+  .sq.done::after{content:"✓";position:absolute;top:.15rem;right:.4rem;font-weight:700;font-size:1.1rem;}
+  .sq.win{box-shadow:0 0 0 3px #FFD43B;}
+  .sq:hover{transform:translateY(-2px);}
+  .cardnote{margin:.9rem 0 0;font-weight:600;min-height:1.6em;}
+  .cardnote.bingo{padding:.8rem 1rem;border-radius:10px;background:#FFF9DB;border:2px solid #FFD43B;}
+  .cardtools{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1rem;}
+  .pbtn,.quietbtn{font:inherit;font-weight:600;border-radius:8px;padding:.65rem 1.1rem;cursor:pointer;}
+  .pbtn{border:0;background:var(--ink);color:#fff;}
+  .quietbtn{border:2px solid var(--rule);background:transparent;color:var(--ink);}
+  .howto{margin:0;padding-left:1.2rem;max-width:60ch;}
+  .howto li{margin-bottom:.4rem;}
+  /* activity pop-up */
+  .dlg{width:min(40rem,calc(100% - 1.5rem));max-height:calc(100% - 1.5rem);padding:0;border:0;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(7,26,32,.35);}
+  .dlg::backdrop{background:rgba(7,26,32,.6);}
+  .dlg-top{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;padding:.6rem .6rem 0;background:linear-gradient(var(--paper) 70%,transparent);}
+  .dlg-x{font:inherit;font-weight:600;border:2px solid var(--rule);border-radius:99px;background:#fff;color:var(--ink);padding:.35rem .9rem;cursor:pointer;}
+  .dlg-body{padding:0 clamp(1rem,4vw,1.75rem) clamp(1.25rem,4vw,1.75rem);}
+  body.dlg-open{overflow:hidden;}
+  .dlg-body{padding-bottom:0;}
+  .markbar{position:sticky;bottom:0;margin:1rem 0 0;padding:1.25rem 0 1rem;background:linear-gradient(rgba(245,248,245,0),var(--paper) 40%);}
+  .markbar .mark{margin:0;}
+  .act{border-top:4px solid var(--tag);padding-top:.9rem;min-width:0;}
+  .act h3{font-size:1.6rem;margin:.2rem 0 .75rem;}
+  .act h4{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;margin:1rem 0 .35rem;color:rgba(13,43,51,.7);}
+  .act ul,.act ol{margin:0;padding-left:1.25rem;}
+  .act li{margin-bottom:.35rem;}
+  .act-ev{margin:0;font-size:.875rem;font-weight:600;color:var(--tag);display:flex;align-items:center;gap:.4rem;}
+  .act-icon{font-size:1.5rem;}
+  .act .talk li::marker{color:var(--tag);}
+  .level{margin:.9rem 0 0;padding:.6rem .8rem;border-left:3px solid var(--tag);background:#fff;}
+  .mark{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;font-size:1.1rem;font:inherit;font-weight:600;border:2px solid var(--tag);border-radius:8px;background:#fff;color:var(--ink);padding:.55rem .9rem;cursor:pointer;}
+  .mark .box{width:1.1rem;height:1.1rem;border:2px solid var(--tag);border-radius:4px;display:inline-grid;place-items:center;font-size:.8rem;}
+  .mark[aria-pressed="true"]{background:var(--tag);color:#fff;}
+  .mark[aria-pressed="true"] .box{border-color:#fff;}
+  .mark[aria-pressed="true"] .box::after{content:"✓";}
+  .symprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.75rem,1fr));gap:.5rem;margin-top:1rem;}
+  .symprev figure{margin:0;padding:.4rem;background:#fff;border:1px solid var(--rule);border-radius:8px;text-align:center;}
+  .symprev svg{width:100%;height:auto;display:block;}
+  .symprev figcaption{font-size:.75rem;font-weight:600;}
+  .symcards{display:none;}
+  @media print{
+    @page{margin:.5in;}
+    body{background:#fff;}
+    body > *{display:none !important;}
+    body.print-card main, body.print-symbols main{display:block !important;}
+    main > *{display:none !important;}
+    body.print-card main > #cardband{display:block !important;padding:0;}
+    body.print-card #cardband .split > .label, body.print-card .howto, body.print-card .cardtools, body.print-card .cardnote, body.print-card #cardband .split > div > h2{display:none;}
+    body.print-card .card-head{display:block;margin-bottom:.15in;}
+    body.print-card .card-head h2{font-size:28pt;margin:0 0 .05in;}
+    body.print-card .card-head p{margin:.03in 0;font-size:11pt;}
+    body.print-card .card{max-width:none;margin:0;}
+    body.print-card .grid{gap:.08in;}
+    body.print-card .sq{border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body.print-card .sq .t{font-size:11pt;} body.print-card .sq .e{font-size:8pt;} body.print-card .sq .i{font-size:20pt;}
+    body.print-symbols main > .symcards{display:grid !important;grid-template-columns:repeat(4,1fr);gap:0;}
+    .scard{height:1.9in;border:1px dashed #999;display:grid;place-items:center;padding:.12in;break-inside:avoid;}
+    .sface{width:100%;}
+    .sface svg{width:100%;height:auto;}
+    .sface.name{text-align:center;font-family:"Archivo",sans-serif;font-weight:700;font-size:15pt;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="shell">
+    <a class="brand" href="index.html">
+      <svg viewBox="-18 -10 34 20" aria-hidden="true" focusable="false">
+        <g class="dfly-wings">
+          <ellipse class="dfly-wing" cx="4"  cy="-6.5" rx="9" ry="2.6" transform="rotate(-14 4 -6.5)"/>
+          <ellipse class="dfly-wing" cx="4"  cy="6.5"  rx="9" ry="2.6" transform="rotate(14 4 6.5)"/>
+          <ellipse class="dfly-wing" cx="-3" cy="-5.8" rx="8" ry="2.3" transform="rotate(-7 -3 -5.8)"/>
+          <ellipse class="dfly-wing" cx="-3" cy="5.8"  rx="8" ry="2.3" transform="rotate(7 -3 5.8)"/>
+        </g>
+        <path class="dfly-body" d="M2,-1.5 L-13,-0.6 L-14.6,0 L-13,0.6 L2,1.5 Z"/>
+        <ellipse class="dfly-body" cx="4.5" cy="0" rx="4.2" ry="2.7"/>
+        <circle class="dfly-body" cx="9.6" cy="0" r="2.6"/>
+        <circle class="dfly-eye" cx="11.2" cy="-1.5" r="1.3"/>
+        <circle class="dfly-eye" cx="11.2" cy="1.5"  r="1.3"/>
+      </svg>
+      Dillard&nbsp;Drive<br>Science&nbsp;Olympiad
+    </a>
+    <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="assignments.html">Team Assignments</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="shell">
+    <p class="label">Winter break</p>
+    <h1>Family Science Bingo</h1>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="cardband">
+    <div class="shell split">
+      <p class="label">Bingo card</p>
+      <div>
+        <h2>Play science together</h2>
+        <ol class="howto">
+          <li>Pick a square. Each one is a game or activity for the whole family, about 15 minutes, using things most homes already have.</li>
+          <li>Start with your scientist's own events. They're the expert, so they get to teach and judge.</li>
+          <li>Tap a square to see how to play it. When you've done it, tap <strong>Mark it done</strong>. Get <strong>4 in a row</strong> (across, down, or corner to corner).</li>
+          <li>Bring your card (printed, or a photo of this page) to your group's first Friday meeting in January for a treat!</li>
+        </ol>
+        <div class="card" id="card">
+          <div class="card-head">
+            <h2>Family Science Bingo</h2>
+            <p>Dillard Drive Science Olympiad · Winter break</p>
+            <p>Name: ______________________________ &nbsp; Get 4 in a row and bring this card to your first Friday meeting in January for a treat.</p>
+          </div>
+          <div class="grid" id="grid"></div>
+          <p class="cardnote" id="cardnote" aria-live="polite"></p>
+          <div class="cardtools">
+            <button type="button" class="pbtn" data-print="card">Print the card</button>
+            <button type="button" class="quietbtn" id="clearcard">Clear the card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="acts" hidden>
+        <article class="act tag-fieldB" id="tornado-jar">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🌪️</span>Storm Chasers · 10 minutes</p>
+          <h3>Tornado in a jar</h3>
+          <h4>You need</h4>
+          <ul><li>A clear jar with a tight lid, or a clear plastic bottle</li><li>Water</li><li>Dish soap</li><li>Glitter or a few bits of paper (if you have it)</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Fill the jar about 3/4 full of water. Add 1 drop of dish soap and a pinch of glitter. Close the lid tight.</li><li>Hold it by the lid and swirl it in fast circles for 5 seconds. Stop and watch: a spinning funnel, called a vortex, forms in the middle.</li><li>Take turns. Count how many seconds each person's tornado lasts. Best of 3 wins.</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Real tornadoes come from strong thunderstorms with spinning winds. Ask your Storm Chaser: what's the difference between a tornado <b>watch</b> and a tornado <b>warning</b>?</li><li>Where is the safest place in our home during a tornado warning? (Lowest floor, a small room in the middle, away from windows.)</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="tornado-jar" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-decode" id="circuit-night">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">💡</span>Zap Lab · 20 minutes</p>
+          <h3>Circuit game night</h3>
+          <h4>You need</h4>
+          <ul><li>The circuit symbol memory cards (print them with the button at the end of this activity) and scissors</li><li>3 or more people for the human circuit</li></ul>
+          <h4>Play it</h4>
+          <ol><li><b>Symbol memory.</b> Cut out the 20 cards, shuffle them, and lay them face down. Take turns flipping 2 cards. A symbol and its name are a match. Most matches wins.</li><li>Bonus point rule: when your Zap Lab scientist makes a match, they draw that symbol on scrap paper from memory. Tournament stations ask kids to read and draw these with no notes.</li><li><b>Human circuit.</b> Stand in a circle holding hands. One person is the battery and one is the bulb. The battery squeezes the next hand, and each person passes the squeeze along. When it reaches the bulb, the bulb shouts "Light!" The squeeze keeps going all the way back to the battery.</li><li>Now one person lets go. That's an open switch. Send a squeeze again: does the bulb light?</li><li>Add a second bulb in the same circle (a series circuit). Let go anywhere: what happens to both bulbs?</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Why did the bulb stay dark when someone let go?</li><li>Our home is wired in parallel, so each lamp has its own path. Turn off one lamp: do the others stay on? Why is that better than one big series loop?</li></ul><div class="symprev" aria-label="The 10 circuit symbols"><figure><svg viewBox="0 0 100 60" role="img" aria-label="Cell symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H44M56 30H94"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M44 12V48"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M56 21V39"/><text x="36" y="16" font-size="12" font-weight="700" fill="#0D2B33">+</text></svg><figcaption>Cell</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Battery symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M4 30H30M60 30H96"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M30 12V48M50 12V48"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M40 21V39M60 21V39"/><text x="22" y="14" font-size="12" font-weight="700" fill="#0D2B33">+</text></svg><figcaption>Battery</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Wire symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 26H94M50 26V54"/><circle cx="50" cy="26" r="4.5" fill="#0D2B33"/></svg><figcaption>Wire</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Lamp (bulb) symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H34M66 30H94"/><circle stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="30" r="16"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M39 19L61 41M61 19L39 41"/></svg><figcaption>Lamp (bulb)</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Switch (open) symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 34H34M66 34H94M36 34L62 16"/><circle cx="35" cy="34" r="3.5" fill="#0D2B33"/><circle cx="65" cy="34" r="3.5" fill="#0D2B33"/></svg><figcaption>Switch (open)</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Resistor symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H26L31 20L39 40L47 20L55 40L63 20L71 40L74 30H94"/></svg><figcaption>Resistor</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="LED symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 34H38M62 34H94"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" fill="#0D2B33" d="M38 22V46L60 34Z"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M61 21V47"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M52 18L60 8M58 8H60V10M60 22L68 12M66 12H68V14"/></svg><figcaption>LED</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Motor symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H34M66 30H94"/><circle stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="30" r="16"/><text x="50" y="36.5" text-anchor="middle" font-size="18" font-weight="700" fill="#0D2B33">M</text></svg><figcaption>Motor</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Buzzer symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 40H94"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M32 40A18 18 0 0 1 68 40"/></svg><figcaption>Buzzer</figcaption></figure><figure><svg viewBox="0 0 100 60" role="img" aria-label="Meter (voltmeter) symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H34M66 30H94"/><circle stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="30" r="16"/><text x="50" y="36.5" text-anchor="middle" font-size="18" font-weight="700" fill="#0D2B33">V</text></svg><figcaption>Meter (voltmeter)</figcaption></figure></div><p><button type="button" class="pbtn" data-print="symbols">Print the 20 memory cards</button></p>
+          <p class="markbar"><button type="button" class="mark" data-id="circuit-night" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-fieldA" id="snack-insects">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🐜</span>Buzzworthy · 15 minutes</p>
+          <h3>Build a snack insect</h3>
+          <h4>You need</h4>
+          <ul><li>Small snacks for body parts: grapes, marshmallows, cheese cubes, or cereal</li><li>Pretzel sticks for legs and antennae</li><li>Toothpicks to join the parts (a grown-up helps with little kids)</li><li>A paper plate for each person</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Everyone builds a different insect: a beetle, a bee or ant, a butterfly, or a fly.</li><li>Every insect needs 3 body parts (head, thorax, abdomen), 6 legs on the thorax, and 2 antennae on the head. Wings go on the thorax too.</li><li>Your Buzzworthy scientist is the judge: count body parts, legs, and antennae on each one.</li><li>Last challenge: change one insect into a spider. What has to change? (2 body parts, 8 legs, no antennae.)</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which order is each insect in? (Beetles are Coleoptera, bees and ants are Hymenoptera, butterflies are Lepidoptera, flies are Diptera.)</li><li>Why isn't a spider an insect?</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="snack-insects" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-family" id="teach-it-back">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🗣️</span>Whole family · 10 minutes</p>
+          <h3>Teach it back</h3>
+          <h4>You need</h4>
+          <ul><li>Your scientist's flashcards from their binder</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Your scientist picks 5 flashcards from one of their events and teaches the family what each word means.</li><li>Then the family quizzes the scientist with the cards, and the scientist quizzes the family.</li><li>Can a grown-up get all 5 right?</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which word was hardest to explain? Teaching something is one of the best ways to remember it.</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="teach-it-back" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-build" id="float-egg">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🥚</span>Ship Shape · 15 minutes</p>
+          <h3>Float an egg</h3>
+          <h4>You need</h4>
+          <ul><li>A tall clear glass</li><li>Warm water</li><li>A raw egg</li><li>Salt and a tablespoon</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Fill the glass 3/4 full of water and gently put the egg in. It sinks.</li><li>Everyone writes down a guess: how many spoonfuls of salt will it take to make the egg float?</li><li>Take the egg out, stir in 1 tablespoon of salt until it dissolves, and put the egg back. Keep going, one spoonful at a time, until the egg floats. Closest guess wins.</li></ol>
+          <p class="level"><b>Level up:</b> Pour plain water very slowly over the back of a spoon so it sits on top of the salt water. Can you make the egg hover in the middle?</p>
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Salt water is denser than plain water, so it pushes up harder on the egg. That push is called buoyancy.</li><li>Would a ship float higher in the ocean or in a river? (The ocean, because salt water pushes up harder.)</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="float-egg" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-family" id="science-walk">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🥾</span>Whole family · 20 minutes or more</p>
+          <h3>Family science walk</h3>
+          <h4>You need</h4>
+          <ul><li>Warm clothes</li><li>A phone or paper to keep track (optional)</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Take a walk around the neighborhood or a park. Try to find:</li><li>A kind of cloud you can name, a rock you can describe, a tree you can name, a sign of an animal (a track, nest, hole, or chewed leaf), and something built by people that uses electricity or light.</li><li>For each find, the scientist whose event matches it explains it to the family.</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which find connects to the most events? A tree, for example, links to Roots &amp; Reptiles, Buzzworthy, and Storm Chasers.</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="science-walk" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-decode" id="heart-relay">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">❤️</span>Pump It Up · 15 minutes</p>
+          <h3>Heart path relay</h3>
+          <h4>You need</h4>
+          <ul><li>11 sheets of paper and a marker</li><li>Tape</li><li>A blue sock and a red sock (or blue and red paper)</li><li>A timer</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Make 11 signs: Body, Right atrium, Tricuspid valve, Right ventricle, Pulmonary valve, Lungs, Left atrium, Mitral valve, Left ventricle, Aortic valve, Aorta.</li><li>Your Pump It Up scientist tapes the signs in a loop around a room or hallway, in that order, with Body and Lungs far apart.</li><li>Each person takes a turn being the blood. Start at Body holding the blue sock (oxygen-poor blood). Walk the path and say each part out loud. At Lungs, trade for the red sock (oxygen-rich). Back at Body, trade back.</li><li>The scientist times each run and checks every name. Then scramble the signs: can the scientist put them back in order in under 1 minute?</li></ol>
+          <p class="level"><b>Level up:</b> Memory tip for the valves in order: "Try Pulling My Aorta" = Tricuspid, Pulmonary, Mitral, Aortic.</p>
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Why do we trade socks at the lungs?</li><li>Which side of the heart has oxygen-rich blood? Why does the left ventricle have the thickest wall? (It pumps blood out to the whole body.)</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="heart-relay" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-fieldA" id="pigpen-hunt">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🗝️</span>Codebusters · 20 minutes</p>
+          <h3>PigPen treasure hunt</h3>
+          <h4>You need</h4>
+          <ul><li>Paper and pencils</li><li>A small treasure, like a snack or a sticker</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Your Codebuster draws the PigPen key from memory and teaches it to everyone. (The key isn't given at the tournament, so this is great practice.)</li><li>The Codebuster writes 4 or 5 clues in PigPen. Each one names the next hiding spot, like FRIDGE or UNDER BED. Hide them, with the treasure at the end.</li><li>The family decodes the clues one by one to find the treasure.</li><li>Then a grown-up makes a hunt for the Codebuster.</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which PigPen letters were easiest to mix up?</li><li>How long did the hunt take? Could you go faster the second time?</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="pigpen-hunt" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-fieldA" id="salt-crystals">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">💎</span>Geology Rocks! · 10 minutes, then check each day</p>
+          <h3>Grow salt crystals</h3>
+          <h4>You need</h4>
+          <ul><li>Warm water (a grown-up helps)</li><li>Table salt, and Epsom salt if you have it</li><li>A small dark plate, or dark paper on a plate, for each kind of salt</li><li>A spoon and a cup</li><li>A magnifying glass (if you have one)</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Stir salt into half a cup of warm water, one spoonful at a time, until no more will dissolve.</li><li>Pour a thin layer onto a dark plate. If you have Epsom salt, make a second plate with it.</li><li>Put the plates in a warm spot. Check every day for 2 to 5 days as the water evaporates and crystals grow.</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Table salt is the mineral halite. What shape are its crystals? (Cubes.) How do the Epsom salt crystals look different?</li><li>Crystals that grow slowly get bigger. Which igneous rock cooled slowly and has big crystals: granite or basalt? (Granite.)</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="salt-crystals" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-decode" id="sketch-telephone">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">✏️</span>Science Sketchers · 15 minutes</p>
+          <h3>Sketch telephone</h3>
+          <h4>You need</h4>
+          <ul><li>For each person, 4 to 6 small sheets of paper stapled into a booklet</li><li>Pencils</li><li>A timer</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Everyone writes a science word on the first page of their booklet. Use your Sketcher's word list: volcano, magnet, food chain, tornado, and so on.</li><li>Pass booklets to the left. Read the word, turn the page, and draw it in 30 seconds. Use the event rules: no letters, no numbers, no hand gestures. Arrows, + and - are OK.</li><li>Pass again. Look only at the drawing, turn the page, and write your guess.</li><li>Keep passing, drawing, and guessing until the booklets come home. Read them out loud from the start.</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which drawings made the word clear right away? What would you add?</li><li>Where did the message change? What drawing trick would have kept it on track?</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="sketch-telephone" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-family" id="story-time">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">📚</span>Whole family · 20 minutes or more</p>
+          <h3>Science story time</h3>
+          <h4>You need</h4>
+          <ul><li>A science book from home or the library, or a nature or science show</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Read a science book or watch a science show together. Try to pick a topic from one of your scientist's events.</li><li>Afterward, everyone shares one new fact they learned.</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which fact surprised you most? Which event would it help with?</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="story-time" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-fieldB" id="blubber-glove">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🐋</span>Deep Blue Sea · 15 minutes</p>
+          <h3>Blubber glove</h3>
+          <h4>You need</h4>
+          <ul><li>A big bowl of ice water</li><li>2 quart-size zip-top bags</li><li>About 1 cup of vegetable shortening</li><li>Tape</li><li>A timer</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Make a blubber mitt: put the shortening in one bag. Push the second bag inside the first and squish the shortening around so it coats the space between the bags. Tape the tops together, leaving the inside bag open for a hand.</li><li>Each person puts a bare hand in the ice water. Count how many seconds until it's too cold. Stop at 30 seconds no matter what.</li><li>Now try again with your hand inside the blubber mitt. How long can you go now?</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Whales, seals, and walruses have thick blubber. What does it do for them?</li><li>The deepest parts of the ocean stay near freezing and dark all year. Ask your Deep Blue Sea scientist: what other adaptations help animals live down there?</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="blubber-glove" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-family" id="ask-a-grownup">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🎤</span>Whole family · 15 minutes</p>
+          <h3>Ask a grown-up</h3>
+          <h4>You need</h4>
+          <ul><li>A grown-up to interview, in person, on the phone, or on video</li></ul>
+          <h4>Play it</h4>
+          <ol><li>Your scientist interviews a grown-up about how they use science, math, or building at work or at home.</li><li>Ask: What's one problem you solved? What tools do you use? What science would you like to know more about?</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Did any answer connect to one of your events?</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="ask-a-grownup" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-decode" id="back-to-back">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🧱</span>Describe It, Build It · 15 minutes</p>
+          <h3>Back-to-back build</h3>
+          <h4>You need</h4>
+          <ul><li>Two matching sets of 8 to 10 pieces: LEGO bricks, blocks, or kitchen things like cups, lids, and spoons</li></ul>
+          <h4>Play it</h4>
+          <ol><li>A grown-up makes a small secret build with one set.</li><li>The Describer looks at the build and the Builder sits back to back with them. The Describer explains it out loud, piece by piece: color, size, shape, and exactly where it goes.</li><li>The Builder builds it with the second set without peeking. Just like the tournament, the Builder can't ask questions.</li><li>Compare. Count the pieces in the right spot. Then swap jobs.</li></ol>
+          
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which words helped the most? Which word confused the Builder?</li><li>Tip from the event: give each piece a full name, like "the long red brick with 8 bumps".</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="back-to-back" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-fieldB" id="thirsty-celery">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🥬</span>Roots &amp; Reptiles · 10 minutes, then check tomorrow</p>
+          <h3>Thirsty celery</h3>
+          <h4>You need</h4>
+          <ul><li>A celery stalk with leaves</li><li>A glass of water</li><li>Food coloring (blue or red works best)</li><li>A knife (for a grown-up)</li></ul>
+          <h4>Play it</h4>
+          <ol><li>A grown-up cuts a fresh end on the bottom of the celery. Add 10 or more drops of food coloring to the water and stand the celery in it.</li><li>Everyone predicts: where will the color show up first? Check after 2 hours and again the next morning.</li><li>A grown-up cuts a slice across the stalk. Look for colored dots: those are tubes that carry water up the plant.</li></ol>
+          <p class="level"><b>Level up:</b> Split the bottom of the stalk in two and put each half in a different color. Then play reptile or amphibian 20 questions while you wait.</p>
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Which plant part soaks up water from the soil? (Roots.) Which part carries it up? (The stem.)</li><li>Where does the water go once it reaches the leaves? (Out into the air.)</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="thirsty-celery" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+        <article class="act tag-build" id="light-magic">
+          <p class="act-ev"><span class="act-icon" aria-hidden="true">🪄</span>Beam Me Up · 15 minutes</p>
+          <h3>Light magic show</h3>
+          <h4>You need</h4>
+          <ul><li>A mug you can't see through</li><li>A coin</li><li>A clear glass</li><li>A pencil</li><li>A pitcher of water</li></ul>
+          <h4>Play it</h4>
+          <ol><li><b>The broken pencil.</b> Put a pencil in a glass half full of water. Look from the side: it looks broken right where it enters the water.</li><li><b>The appearing coin.</b> Put a coin in the bottom of the mug. Your audience leans back until the coin just disappears behind the rim, then holds still. Slowly pour in water. The coin appears!</li><li>Your Beam Me Up scientist performs the show, then explains how the tricks work.</li></ol>
+          <p class="level"><b>Level up:</b> On a sunny day, set a glass of water in a window over white paper and look for a small rainbow.</p>
+          <h4>Talk about it</h4>
+          <ul class="talk"><li>Both tricks use refraction: light bends when it passes between water and air.</li><li>Ask your scientist to name the other things light can do. (Reflect, absorb, transmit, and scatter.)</li></ul>
+          <p class="markbar"><button type="button" class="mark" data-id="light-magic" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark it done</span></button></p>
+        </article>
+  </div>
+
+  <div class="symcards" id="symcards" aria-hidden="true"><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Cell symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H44M56 30H94"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M44 12V48"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M56 21V39"/><text x="36" y="16" font-size="12" font-weight="700" fill="#0D2B33">+</text></svg></div></div><div class="scard"><div class="sface name">Cell</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Battery symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M4 30H30M60 30H96"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M30 12V48M50 12V48"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M40 21V39M60 21V39"/><text x="22" y="14" font-size="12" font-weight="700" fill="#0D2B33">+</text></svg></div></div><div class="scard"><div class="sface name">Battery</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Wire symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 26H94M50 26V54"/><circle cx="50" cy="26" r="4.5" fill="#0D2B33"/></svg></div></div><div class="scard"><div class="sface name">Wire</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Lamp (bulb) symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H34M66 30H94"/><circle stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="30" r="16"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M39 19L61 41M61 19L39 41"/></svg></div></div><div class="scard"><div class="sface name">Lamp (bulb)</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Switch (open) symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 34H34M66 34H94M36 34L62 16"/><circle cx="35" cy="34" r="3.5" fill="#0D2B33"/><circle cx="65" cy="34" r="3.5" fill="#0D2B33"/></svg></div></div><div class="scard"><div class="sface name">Switch (open)</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Resistor symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H26L31 20L39 40L47 20L55 40L63 20L71 40L74 30H94"/></svg></div></div><div class="scard"><div class="sface name">Resistor</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="LED symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 34H38M62 34H94"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" fill="#0D2B33" d="M38 22V46L60 34Z"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M61 21V47"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M52 18L60 8M58 8H60V10M60 22L68 12M66 12H68V14"/></svg></div></div><div class="scard"><div class="sface name">LED</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Motor symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H34M66 30H94"/><circle stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="30" r="16"/><text x="50" y="36.5" text-anchor="middle" font-size="18" font-weight="700" fill="#0D2B33">M</text></svg></div></div><div class="scard"><div class="sface name">Motor</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Buzzer symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 40H94"/><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M32 40A18 18 0 0 1 68 40"/></svg></div></div><div class="scard"><div class="sface name">Buzzer</div></div><div class="scard"><div class="sface"><svg viewBox="0 0 100 60" role="img" aria-label="Meter (voltmeter) symbol"><path stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 30H34M66 30H94"/><circle stroke="#0D2B33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="30" r="16"/><text x="50" y="36.5" text-anchor="middle" font-size="18" font-weight="700" fill="#0D2B33">V</text></svg></div></div><div class="scard"><div class="sface name">Meter (voltmeter)</div></div></div>
+</main>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgtitle">
+  <div class="dlg-top"><button type="button" class="dlg-x" id="dlgx">Close ✕</button></div>
+  <div class="dlg-body" id="dlgbody"></div>
+</dialog>
+
+<footer class="foot">
+  <div class="shell">
+    <p>Science Olympiad at Dillard Drive Magnet Elementary <a href="mailto:katrinakremer@gmail.com">Get in touch</a>.</p>
+    <p>A parent-run team. This page is maintained by Kate Kremer, not by the school.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var SQ = [{"id": "tornado-jar", "icon": "🌪️", "short": "Tornado in a jar", "event": "Storm Chasers", "tag": "fieldB"}, {"id": "circuit-night", "icon": "💡", "short": "Circuit game night", "event": "Zap Lab", "tag": "decode"}, {"id": "snack-insects", "icon": "🐜", "short": "Snack insects", "event": "Buzzworthy", "tag": "fieldA"}, {"id": "teach-it-back", "icon": "🗣️", "short": "Teach it back", "event": "Whole family", "tag": "family"}, {"id": "float-egg", "icon": "🥚", "short": "Float an egg", "event": "Ship Shape", "tag": "build"}, {"id": "science-walk", "icon": "🥾", "short": "Family science walk", "event": "Whole family", "tag": "family"}, {"id": "heart-relay", "icon": "❤️", "short": "Heart path relay", "event": "Pump It Up", "tag": "decode"}, {"id": "pigpen-hunt", "icon": "🗝️", "short": "PigPen treasure hunt", "event": "Codebusters", "tag": "fieldA"}, {"id": "salt-crystals", "icon": "💎", "short": "Grow salt crystals", "event": "Geology Rocks!", "tag": "fieldA"}, {"id": "sketch-telephone", "icon": "✏️", "short": "Sketch telephone", "event": "Science Sketchers", "tag": "decode"}, {"id": "story-time", "icon": "📚", "short": "Science story time", "event": "Whole family", "tag": "family"}, {"id": "blubber-glove", "icon": "🐋", "short": "Blubber glove", "event": "Deep Blue Sea", "tag": "fieldB"}, {"id": "ask-a-grownup", "icon": "🎤", "short": "Ask a grown-up", "event": "Whole family", "tag": "family"}, {"id": "back-to-back", "icon": "🧱", "short": "Back-to-back build", "event": "Describe It, Build It", "tag": "decode"}, {"id": "thirsty-celery", "icon": "🥬", "short": "Thirsty celery", "event": "Roots & Reptiles", "tag": "fieldB"}, {"id": "light-magic", "icon": "🪄", "short": "Light magic show", "event": "Beam Me Up", "tag": "build"}];
+  var KEY = "ddmes-bingo-2026";
+  var LINES = [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  var grid = document.getElementById("grid");
+  grid.innerHTML = SQ.map(function (s) {
+    return '<button type="button" class="sq tag-' + s.tag + '" data-id="' + s.id + '" aria-haspopup="dialog">' +
+      '<span class="i" aria-hidden="true">' + s.icon + '</span><span class="t">' + s.short + '</span><span class="e">' + s.event.replace(/&/g, "&amp;") + "</span></button>";
+  }).join("");
+  function render() {
+    var wins = LINES.filter(function (l) { return l.every(function (k) { return done[SQ[k].id]; }); });
+    var winning = {};
+    wins.forEach(function (l) { l.forEach(function (k) { winning[k] = true; }); });
+    Array.prototype.forEach.call(document.querySelectorAll(".sq"), function (b, k) {
+      var s = SQ[k], on = !!done[s.id];
+      b.classList.toggle("done", on);
+      b.classList.toggle("win", !!winning[k]);
+      b.setAttribute("aria-label", s.short + ", " + s.event + (on ? ", done" : "") + ". Open how to play.");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".mark"), function (b) {
+      var on = !!done[b.dataset.id];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.querySelector(".lbl").textContent = on ? "Done! Tap to undo" : "Mark it done";
+    });
+    var n = SQ.filter(function (s) { return done[s.id]; }).length, note = document.getElementById("cardnote");
+    note.className = "cardnote" + (wins.length ? " bingo" : "");
+    note.textContent = wins.length ? "BINGO! Bring your card to your first Friday meeting in January for a treat." +
+        (n === 16 ? " You did the whole card. Amazing!" : " Keep going: can you fill the whole card?")
+      : n ? n + " of 16 squares done." : "";
+  }
+  function toggle(id) { if (done[id]) delete done[id]; else done[id] = true; save(); render(); }
+  /* Each square opens its activity in a pop-up; the activity's button marks it done. */
+  var dlg = document.getElementById("dlg"), body = document.getElementById("dlgbody"), store = document.getElementById("acts"), opener = null;
+  function open(id) {
+    var a = document.getElementById(id);
+    if (!a) return;
+    if (body.firstElementChild) store.appendChild(body.firstElementChild);
+    body.appendChild(a);
+    a.querySelector("h3").id = "dlgtitle";
+    document.body.classList.add("dlg-open");
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+  }
+  function shut() { if (dlg.close) dlg.close(); else { dlg.removeAttribute("open"); onClose(); } }
+  function onClose() {
+    document.body.classList.remove("dlg-open");
+    var a = body.firstElementChild;
+    if (a) { a.querySelector("h3").removeAttribute("id"); store.appendChild(a); }
+    if (opener) opener.focus();
+  }
+  dlg.addEventListener("close", onClose);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
+  document.getElementById("dlgx").onclick = shut;
+  grid.addEventListener("click", function (e) { var b = e.target.closest(".sq"); if (b) { opener = b; open(b.dataset.id); } });
+  Array.prototype.forEach.call(document.querySelectorAll(".mark"), function (b) {
+    b.onclick = function () {
+      toggle(b.dataset.id);
+      if (done[b.dataset.id]) setTimeout(shut, 700);  // show the check, then back to the card
+    };
+  });
+  document.getElementById("clearcard").onclick = function () {
+    if (confirm("Clear every square on this card?")) { done = {}; save(); render(); }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-print]"), function (b) {
+    b.onclick = function () {
+      document.body.classList.remove("print-card", "print-symbols");
+      document.body.classList.add("print-" + b.dataset.print);
+      window.print();
+    };
+  });
+  window.addEventListener("afterprint", function () { document.body.classList.remove("print-card", "print-symbols"); });
+  render();
+  // A link like winter-break.html#heart-relay opens that activity.
+  if (location.hash && document.getElementById(location.hash.slice(1)) && store.contains(document.getElementById(location.hash.slice(1)))) open(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
